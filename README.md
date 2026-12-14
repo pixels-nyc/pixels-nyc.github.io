@@ -13,6 +13,6 @@ ASCII terminal root hub for **Pixels NYC** (`pixels.nyc`), powered by the MIT-li
 
 - **Playable**: [In Their Wake // Walk Again](https://pixels-nyc.github.io/snake/) (`pixels-nyc/snake`)
 - **MIT Theme Engine**: [`pixels-nyc/themes`](https://github.com/pixels-nyc/themes) — 67 themes + ordered Bayer dither (`LICENSE`: MIT, [`CHAINOFGENERATION.md`](https://github.com/pixels-nyc/themes/blob/main/CHAINOFGENERATION.md))
-- **Internal Engine (`PiX OS`, bound for `v0.9000`)**: [`pixels-nyc/pixos`](https://github.com/pixels-nyc/pixos) — *Boring. New-Age. Anti-Bloat Linux*
-  - [FnaF License v1.0](https://github.com/pixels-nyc/pixos/blob/main/LICENSE)
-  - [AVN License v1.0](https://github.com/pixels-nyc/pixos/blob/main/LICENSE-AVN)
+- **Internal Engine (`PiX OS`)**: [`pixels-nyc/pixos`](https://github.com/pixels-nyc/pixos) — *Boring. New-Age. Anti-Bloat Linux* (both FnaF & AVN licenses are **non-exclusive, non-binding** pre-release drafts set to reach `v0.9000` before initial public release)
+  - [FnaF License (Pre-v0.9000 Draft)](https://github.com/pixels-nyc/pixos/blob/main/LICENSE)
+  - [AVN License (Pre-v0.9000 Draft)](https://github.com/pixels-nyc/pixos/blob/main/LICENSE-AVN)
