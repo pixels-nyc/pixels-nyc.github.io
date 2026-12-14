@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>pixels-nyc // terminal</title>
-  <meta name="description" content="Pixels NYC — Non-profit open-source MIT code templates across all domains & operating systems, cryptographic CHAINOFGENERATION ledgers, legal research across NYC industries, and internal PiX OS (pre-release FnaF & AVN licenses targeting v0.9000, non-exclusive & non-binding)." />
+  <meta name="description" content="Pixels NYC — Open-source MIT code templates, CHAINOFGENERATION/1.0 cryptographic provenance ledgers, open NYC legal research & public-interest IP defense, and internal PiX OS (pre-v0.9000 non-binding FnaF & AVN drafts)." />
+  <meta property="og:title" content="Pixels NYC // PiX OS — Terminal Hub" />
+  <meta property="og:description" content="MIT open-source code templates, provider-agnostic SHA-256 CHAINOFGENERATION ledgers, playable ASCII Snake, and internal PiX OS (pre-v0.9000 drafts)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pixels-nyc.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pixels NYC // PiX OS" />
+  <meta name="twitter:description" content="MIT code templates · CHAINOFGENERATION/1.0 · 67-theme term_configurator engine · Playable /snake/." />
   <style>
     :root {
       color-scheme: dark;
@@ -29,34 +36,32 @@
       --fx-green: #879A39;
       --fx-green-soft: rgba(135, 154, 57, 0.16);
       --fx-cyan: #3AA99F;
+      --fx-cyan-soft: rgba(58, 169, 159, 0.15);
       --fx-blue: #4385BE;
       --fx-purple: #8B7EC8;
       --fx-red: #D14D41;
+      --fx-red-soft: rgba(209, 77, 65, 0.16);
 
       --shadow-dither: 4px 4px 0 0 #282726;
       --shadow-dither-sm: 2px 2px 0 0 #282726;
       --shadow-dither-accent: 3px 3px 0 0 rgba(218, 112, 44, 0.35);
-      --modal-backdrop: rgba(16, 15, 15, 0.62);
+      --modal-backdrop: rgba(16, 15, 15, 0.68);
 
       --dither-canvas: none;
       --dither-rule: none;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       min-height: 100dvh;
       background-color: var(--fx-bg);
       color: var(--fx-tx);
-      font-family: "JetBrains Mono", "Fira Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-family: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       line-height: 1.5;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     #backdrop {
@@ -79,9 +84,7 @@
       transition: opacity 0.2s ease;
     }
 
-    html[data-pix-dither="off"] .dither-overlay {
-      opacity: 0;
-    }
+    html[data-pix-dither="off"] .dither-overlay { opacity: 0; }
 
     .wrap {
       position: relative;
@@ -94,7 +97,7 @@
     }
 
     .terminal {
-      width: min(94vw, 780px);
+      width: min(94vw, 820px);
       background-color: var(--fx-paper);
       background-image: var(--dither-canvas);
       border: 1px solid var(--fx-ui-2);
@@ -102,14 +105,13 @@
       padding: 16px 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      gap: 13px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    html[data-pix-dither="off"] .terminal {
-      background-image: none;
-    }
+    html[data-pix-dither="off"] .terminal { background-image: none; }
 
+    /* Top Bar */
     .term-bar {
       display: flex;
       align-items: center;
@@ -120,10 +122,11 @@
       flex-wrap: wrap;
     }
 
-    .term-bar-left {
+    .term-bar-left,
+    .theme-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -152,13 +155,6 @@
       50% { opacity: 0.25; }
     }
 
-    .theme-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .pill-btn {
       font-family: inherit;
       font-size: 11px;
@@ -166,12 +162,12 @@
       background: var(--fx-bg);
       border: 1px solid var(--fx-ui-2);
       box-shadow: var(--shadow-dither-sm);
-      padding: 3px 8px;
+      padding: 4px 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
 
     .pill-btn:hover,
@@ -180,6 +176,16 @@
       outline: none;
       border-color: var(--fx-orange);
       color: var(--fx-orange);
+    }
+
+    .pill-btn.cyan {
+      border-color: var(--fx-cyan);
+      color: var(--fx-cyan);
+    }
+
+    .pill-btn.cyan:hover,
+    .pill-btn.cyan:focus-visible {
+      background: var(--fx-cyan-soft);
     }
 
     .swatch-dots {
@@ -209,43 +215,161 @@
       background-color: var(--fx-ui-2);
     }
 
+    /* ASCII Banner (Desktop + Compact Mobile) */
     .ascii-banner {
-      font-size: clamp(9.5px, 1.9vw, 12.5px);
-      line-height: 1.25;
+      font-size: clamp(9.5px, 1.85vw, 12.5px);
+      line-height: 1.24;
       color: var(--fx-tx);
       white-space: pre;
       overflow-x: auto;
       padding: 2px 0;
     }
 
-    .ascii-banner .hl {
+    .ascii-banner .hl { color: var(--fx-orange); }
+    .ascii-banner .sub { color: var(--fx-tx-2); }
+
+    .ascii-mobile {
+      display: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--fx-orange);
+      border-left: 3px solid var(--fx-orange);
+      padding-left: 10px;
+    }
+
+    .ascii-mobile small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--fx-tx-2);
+      margin-top: 2px;
+    }
+
+    /* Quick 67-Theme Swatch Bar */
+    .quick-themes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--fx-tx-2);
+    }
+
+    .quick-themes-label {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fx-tx-3);
+      margin-right: 2px;
+    }
+
+    .qswatch {
+      font-family: inherit;
+      font-size: 10.5px;
+      color: var(--fx-tx-2);
+      background: var(--fx-bg);
+      border: 1px solid var(--fx-ui-2);
+      padding: 2px 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .qswatch:hover,
+    .qswatch:focus-visible,
+    .qswatch.active {
+      outline: none;
+      border-color: var(--fx-orange);
       color: var(--fx-orange);
     }
 
-    .ascii-banner .sub {
-      color: var(--fx-tx-2);
+    /* Dual-Identity Split Card (Pixels NYC vs PiX OS) */
+    .split-identity {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .tagline {
-      font-size: 13px;
-      color: var(--fx-tx-2);
-      border-left: 2px solid var(--fx-orange);
-      padding-left: 12px;
+    .id-card {
+      background: var(--fx-bg);
+      border: 1px solid var(--fx-ui-2);
+      box-shadow: var(--shadow-dither-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
-    .tagline strong {
+    .id-card.public { border-left: 3px solid var(--fx-green); }
+    .id-card.internal { border-left: 3px solid var(--fx-yellow); }
+
+    .id-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .id-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--fx-tx);
-      font-weight: 600;
+    }
+
+    .id-card p {
+      font-size: 11.8px;
+      color: var(--fx-tx-2);
+      line-height: 1.45;
+    }
+
+    .id-card strong { color: var(--fx-tx); font-weight: 600; }
+
+    /* Semantic Badges */
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .badge-orange { color: var(--fx-orange); background: var(--fx-orange-soft); }
+    .badge-green  { color: var(--fx-green);  background: var(--fx-green-soft); }
+    .badge-cyan   { color: var(--fx-cyan);   background: var(--fx-cyan-soft); }
+    .badge-yellow { color: var(--fx-yellow); background: var(--fx-yellow-soft); }
+    .badge-red    { color: var(--fx-red);    background: var(--fx-red-soft); }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
     .section-label {
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--fx-tx-3);
-      margin-bottom: 6px;
     }
 
+    .section-meta {
+      font-size: 10.5px;
+      color: var(--fx-tx-3);
+    }
+
+    /* Menu */
     .menu {
       display: flex;
       flex-direction: column;
@@ -255,10 +379,10 @@
 
     .menu-item a {
       display: grid;
-      grid-template-columns: 20px 1fr auto;
+      grid-template-columns: 18px 1fr auto;
       align-items: start;
       gap: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       text-decoration: none;
       color: var(--fx-tx);
       border: 1px solid var(--fx-ui-2);
@@ -290,9 +414,7 @@
 
     .menu-item a:hover .cursor,
     .menu-item a:focus-visible .cursor,
-    .menu-item.active .cursor {
-      opacity: 1;
-    }
+    .menu-item.active .cursor { opacity: 1; }
 
     .item-body {
       display: flex;
@@ -303,28 +425,26 @@
 
     .item-head {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .item-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--fx-tx);
     }
 
-    .menu-item.featured .item-title {
-      color: var(--fx-orange);
-    }
+    .menu-item.featured .item-title { color: var(--fx-orange); }
 
     .item-path {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--fx-tx-2);
     }
 
     .item-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--fx-tx-2);
     }
 
@@ -333,22 +453,24 @@
       font-size: 12px;
       color: var(--fx-green);
       letter-spacing: 0.04em;
-      white-space: nowrap;
+      white-space: pre;
       overflow: hidden;
       text-overflow: ellipsis;
+      background: var(--fx-bg);
+      border: 1px dashed var(--fx-ui-3);
+      padding: 4px 8px;
     }
 
-    .garden-strip .petal {
-      color: var(--fx-yellow);
-      font-weight: 700;
-    }
+    .garden-strip .petal { color: var(--fx-yellow); font-weight: 700; }
+    .garden-strip .head  { color: var(--fx-orange); font-weight: 700; }
+    .garden-strip .ghost { color: var(--fx-cyan);   font-weight: 700; }
 
     .item-key {
       font-size: 11px;
       color: var(--fx-tx-2);
       border: 1px solid var(--fx-ui-2);
       background: var(--fx-paper);
-      padding: 2px 6px;
+      padding: 2px 7px;
       align-self: center;
       white-space: nowrap;
     }
@@ -359,6 +481,7 @@
       border-color: var(--fx-orange);
     }
 
+    /* Footer */
     .footer-note {
       font-size: 11.5px;
       color: var(--fx-tx-2);
@@ -372,7 +495,7 @@
     .statusline {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
@@ -390,8 +513,36 @@
       color: var(--fx-tx-3);
     }
 
-    /* term_configurator Theme Switcher Modal */
-    .theme-backdrop {
+    .non-upl-strip {
+      font-size: 10.5px;
+      color: var(--fx-tx-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      font-family: inherit;
+      font-size: 10.5px;
+      color: var(--fx-cyan);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px dashed var(--fx-cyan);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-btn:hover,
+    .link-btn:focus-visible {
+      outline: none;
+      color: var(--fx-orange);
+      border-bottom-color: var(--fx-orange);
+    }
+
+    /* Modals (Theme Switcher, CHAINOFGENERATION Verifier, Legal Summary) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 20;
@@ -402,13 +553,11 @@
       padding: 16px;
     }
 
-    .theme-backdrop[hidden] {
-      display: none;
-    }
+    .modal-backdrop[hidden] { display: none; }
 
-    .theme-modal {
-      width: min(94vw, 480px);
-      max-height: min(82dvh, 560px);
+    .modal-box {
+      width: min(94vw, 560px);
+      max-height: min(86dvh, 640px);
       background: var(--fx-paper);
       border: 1px solid var(--fx-ui-3);
       box-shadow: var(--shadow-dither);
@@ -417,7 +566,7 @@
       overflow: hidden;
     }
 
-    .theme-modal-hdr {
+    .modal-hdr {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -430,6 +579,16 @@
       color: var(--fx-orange);
     }
 
+    .modal-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--fx-tx-2);
+    }
+
     .theme-modal-controls {
       padding: 10px 12px;
       display: flex;
@@ -438,22 +597,29 @@
       border-bottom: 1px solid var(--fx-ui-2);
     }
 
-    .theme-search {
+    .theme-search,
+    .cog-textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 12px;
-      padding: 6px 9px;
+      font-size: 11.5px;
+      padding: 7px 9px;
       background: var(--fx-bg);
       color: var(--fx-tx);
       border: 1px solid var(--fx-ui-2);
       outline: none;
     }
 
-    .theme-search:focus {
-      border-color: var(--fx-orange);
+    .cog-textarea {
+      min-height: 128px;
+      resize: vertical;
+      line-height: 1.4;
     }
 
-    .theme-filter-row {
+    .theme-search:focus,
+    .cog-textarea:focus { border-color: var(--fx-orange); }
+
+    .theme-filter-row,
+    .cog-actions {
       display: flex;
       gap: 6px;
       align-items: center;
@@ -485,7 +651,8 @@
     }
 
     .theme-option:hover,
-    .theme-option:focus-visible {
+    .theme-option:focus-visible,
+    .theme-option.cursor-focus {
       outline: none;
       background: var(--fx-bg);
       border-color: var(--fx-ui-2);
@@ -517,21 +684,64 @@
       text-transform: uppercase;
     }
 
-    @media (max-width: 560px) {
-      .terminal {
-        padding: 13px 13px 11px;
-        gap: 11px;
-      }
+    .cog-result {
+      background: var(--fx-bg);
+      border: 1px solid var(--fx-ui-2);
+      padding: 10px;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.45;
+    }
 
-      .menu-item a {
-        grid-template-columns: 18px 1fr;
-        padding: 10px;
-      }
+    .cog-result.ok {
+      border-color: var(--fx-green);
+      color: var(--fx-green);
+    }
 
-      .item-key,
-      .hints {
-        display: none;
-      }
+    .cog-result.fail {
+      border-color: var(--fx-red);
+      color: var(--fx-red);
+    }
+
+    .legal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legal-item {
+      background: var(--fx-bg);
+      border: 1px solid var(--fx-ui-2);
+      padding: 9px 10px;
+    }
+
+    .legal-item strong {
+      color: var(--fx-tx);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .split-identity { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .terminal { padding: 13px 12px 11px; gap: 11px; }
+      .ascii-banner { display: none; }
+      .ascii-mobile { display: block; }
+      .menu-item a { grid-template-columns: 16px 1fr; padding: 10px; }
+      .item-key, .hints { display: none; }
+    }
+
+    @media (pointer: coarse) {
+      .pill-btn, .qswatch { min-height: 36px; padding: 6px 10px; }
+      .menu-item a { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -547,7 +757,10 @@
           <span class="heartbeat"><span class="pulse">*</span> HEARTBEAT ONLINE</span>
         </div>
         <div class="theme-controls">
-          <button type="button" class="pill-btn" id="themeBtn" title="Switch PiX OS term_configurator theme (t / [ / ])">
+          <button type="button" class="pill-btn cyan" id="verifyBtn" title="Verify any CHAINOFGENERATION/1.0 JSON ledger in-browser (v)">
+            SHA-256 verify
+          </button>
+          <button type="button" class="pill-btn" id="themeBtn" title="Switch PiX OS term_configurator theme (t / / / [ / ])">
             <span class="swatch-dots" id="activeSwatches"></span>
             <span id="activeThemeName">Flexoki Dark</span>
           </button>
@@ -565,13 +778,49 @@
 <span class="hl">| |_) | |&gt;  &lt;  __/ \__ \_____|| | | | |_| | (__ </span>
 <span class="hl">| .__/|_/_/\_\___|_|___/      |_| |_|\__, |\___|</span>
 <span class="hl">|_|</span>  <span class="sub">MIT templates // CHAINOFGENERATION</span> <span class="hl">|___/</span></pre>
+      <div class="ascii-mobile" aria-hidden="true">
+        PIXELS · NYC
+        <small>MIT templates // CHAINOFGENERATION // PiX OS</small>
+      </div>
 
-      <p class="tagline">
-        <strong>Pixels NYC (Non-Profit Mission):</strong> Open-sourcing high-quality <strong>MIT</strong> code templates across all domains &amp; operating systems, backed by <strong>cryptographic CHAINOFGENERATION ledgers</strong> (SHA-256 hash-chained provenance) that document code origin, align with current tech legal proceedings, and protect the public from predatory copyright &amp; property claims across major NYC industries. Internally powered by <strong>PiX OS</strong> (FnaF &amp; AVN licenses are non-exclusive, non-binding drafts targeting <strong>v0.9000</strong> prior to initial public release).
-      </p>
+      <!-- Discoverable 67-theme quick-switcher strip -->
+      <div class="quick-themes" aria-label="Quick theme switcher">
+        <span class="quick-themes-label">themes:</span>
+        <button type="button" class="qswatch" data-quick-theme="Flexoki Dark">Flexoki</button>
+        <button type="button" class="qswatch" data-quick-theme="Gruvbox Dark">Gruvbox</button>
+        <button type="button" class="qswatch" data-quick-theme="Nord">Nord</button>
+        <button type="button" class="qswatch" data-quick-theme="Catppuccin Mocha">Catppuccin</button>
+        <button type="button" class="qswatch" id="quickRandBtn">Random</button>
+        <button type="button" class="qswatch" id="quickAllBtn">All 67 →</button>
+      </div>
+
+      <!-- Dual-Identity Split Card -->
+      <div class="split-identity">
+        <div class="id-card public">
+          <div class="id-card-head">
+            <span class="id-card-title">PIXELS NYC</span>
+            <span class="badge badge-green">MIT // PUBLIC MISSION</span>
+          </div>
+          <p>
+            Non-profit open-source <strong>MIT</strong> code templates across all domains &amp; OSes, backed by <strong>CHAINOFGENERATION/1.0</strong> SHA-256 ledgers and <strong>Open Legal Research, Compliance Templates &amp; Public-Interest IP Defense</strong> across NYC industries.
+          </p>
+        </div>
+        <div class="id-card internal">
+          <div class="id-card-head">
+            <span class="id-card-title">PiX OS</span>
+            <span class="badge badge-yellow">PRE-v0.9000 DRAFT</span>
+          </div>
+          <p>
+            Boring. New-Age. Anti-Bloat Linux powering Pixels NYC internally. Both <strong>FnaF</strong> &amp; <strong>AVN</strong> licenses are <strong>non-exclusive, non-binding drafts</strong> set to reach <strong>v0.9000</strong> prior to initial public release.
+          </p>
+        </div>
+      </div>
 
       <div>
-        <div class="section-label">01 // PUBLIC MIT TEMPLATES &amp; PLAYABLE (PIXELS.NYC)</div>
+        <div class="section-head">
+          <span class="section-label">01 // PUBLIC MIT TEMPLATES, LEDGER &amp; PLAYABLE</span>
+          <span class="section-meta">free forever · MIT</span>
+        </div>
         <ul class="menu">
           <li class="menu-item featured active" data-index="0">
             <a href="https://pixels-nyc.github.io/snake/" data-shortcut="1">
@@ -579,12 +828,13 @@
               <span class="item-body">
                 <span class="item-head">
                   <span class="item-title">IN THEIR WAKE // WALK AGAIN</span>
-                  <span class="item-path">/snake/</span>
+                  <span class="badge badge-orange">PLAYABLE</span>
+                  <span class="item-path">/snake/ →</span>
                 </span>
-                <span class="item-desc">Playable ASCII snake about loss, remembrance, and carrying forward what remains — with Vim motions, mobile passthrough, and growing potted flowers.</span>
-                <span class="garden-strip" id="gardenStrip">[_]v  [=]o  [=]+  [#]\*/  <span class="petal">*</span>  (@)</span>
+                <span class="item-desc">Playable ASCII snake about loss, remembrance, and carrying forward what remains — Vim motions, mobile passthrough, and growing potted flowers.</span>
+                <span class="garden-strip" id="gardenStrip">[_]v  [=]o  [=]+  [#]\*/  <span class="head">&gt;</span>  <span class="petal">*</span>  <span class="ghost">(@)</span></span>
               </span>
-              <span class="item-key">[1] PLAY</span>
+              <span class="item-key">[1] PLAY →</span>
             </a>
           </li>
           <li class="menu-item" data-index="1">
@@ -593,31 +843,36 @@
               <span class="item-body">
                 <span class="item-head">
                   <span class="item-title">themes</span>
-                  <span class="item-path">MIT · github.com/pixels-nyc/themes</span>
+                  <span class="badge badge-green">MIT OPEN</span>
+                  <span class="item-path">github.com/pixels-nyc/themes ↗</span>
                 </span>
                 <span class="item-desc">67-theme term_configurator web engine &amp; 4x4 ordered Bayer dither template — drop-in MIT code template powering this terminal.</span>
               </span>
-              <span class="item-key">[2] MIT</span>
+              <span class="item-key">[2] MIT ↗</span>
             </a>
           </li>
           <li class="menu-item" data-index="2">
-            <a href="https://github.com/pixels-nyc/themes/blob/main/CHAINOFGENERATION.md" target="_blank" rel="noopener" data-shortcut="3">
+            <a href="https://github.com/pixels-nyc/chainofgeneration" target="_blank" rel="noopener" data-shortcut="3">
               <span class="cursor" aria-hidden="true">&gt;</span>
               <span class="item-body">
                 <span class="item-head">
-                  <span class="item-title">CHAINOFGENERATION Cryptographic Ledger</span>
-                  <span class="item-path">SHA-256 · aigenerated=true · humanintheloop</span>
+                  <span class="item-title">CHAINOFGENERATION/1.0</span>
+                  <span class="badge badge-cyan">SHA-256 LEDGER</span>
+                  <span class="item-path">github.com/pixels-nyc/chainofgeneration ↗</span>
                 </span>
-                <span class="item-desc">Provider-agnostic cryptographic ledger tracking only humanintheloop=true|false (aigenerated=true for all), with zero human identity verification and LLMs treated as separate entities.</span>
+                <span class="item-desc">Provider-agnostic cryptographic provenance spec, JSON Schema &amp; zero-dep CLI (aigenerated=true, humanintheloop=true|false, zero identity, LLMs as separate entities).</span>
               </span>
-              <span class="item-key">[3] LEDGER</span>
+              <span class="item-key">[3] SPEC ↗</span>
             </a>
           </li>
         </ul>
       </div>
 
       <div>
-        <div class="section-label">02 // INTERNAL ENGINE: PIX OS &amp; PRE-v0.9000 LICENSES (NON-EXCLUSIVE, NON-BINDING)</div>
+        <div class="section-head">
+          <span class="section-label">02 // INTERNAL ENGINE: PiX OS &amp; LICENSE HEARTBEAT</span>
+          <span class="section-meta">non-exclusive · non-binding · target v0.9000</span>
+        </div>
         <ul class="menu">
           <li class="menu-item" data-index="3">
             <a href="https://github.com/pixels-nyc/pixos" target="_blank" rel="noopener" data-shortcut="4">
@@ -625,11 +880,12 @@
               <span class="item-body">
                 <span class="item-head">
                   <span class="item-title">PiX OS</span>
-                  <span class="item-path">pre-v0.9000 · github.com/pixels-nyc/pixos</span>
+                  <span class="badge badge-yellow">PRE-v0.9000</span>
+                  <span class="item-path">github.com/pixels-nyc/pixos ↗</span>
                 </span>
-                <span class="item-desc">Boring. New-Age. Anti-Bloat Linux — internal OS powering Pixels NYC. Both FnaF &amp; AVN licenses are non-exclusive, non-binding drafts set to reach v0.9000 before initial public release.</span>
+                <span class="item-desc">Public legal &amp; architecture heartbeat for PiX OS — separated from public MIT Pixels NYC templates.</span>
               </span>
-              <span class="item-key">[4] PIXOS</span>
+              <span class="item-key">[4] PIXOS ↗</span>
             </a>
           </li>
           <li class="menu-item" data-index="4">
@@ -637,12 +893,13 @@
               <span class="cursor" aria-hidden="true">&gt;</span>
               <span class="item-body">
                 <span class="item-head">
-                  <span class="item-title">FnaF License (Pre-v0.9000 Draft)</span>
-                  <span class="item-path">Non-Exclusive · Non-Binding</span>
+                  <span class="item-title">FnaF License Draft</span>
+                  <span class="badge badge-yellow">NON-BINDING</span>
+                  <span class="item-path">pixos/LICENSE ↗</span>
                 </span>
-                <span class="item-desc">Friends &amp; Family draft terms (private ownership, Mint terms, anti-tampering) — non-exclusive &amp; non-binding until v0.9000 ratification prior to initial public release.</span>
+                <span class="item-desc">Friends &amp; Family private ownership, Mint terms, and anti-tampering draft prior to v0.9000 ratification.</span>
               </span>
-              <span class="item-key">[5] FNAF</span>
+              <span class="item-key">[5] FNAF ↗</span>
             </a>
           </li>
           <li class="menu-item" data-index="5">
@@ -650,12 +907,13 @@
               <span class="cursor" aria-hidden="true">&gt;</span>
               <span class="item-body">
                 <span class="item-head">
-                  <span class="item-title">AVN License (Pre-v0.9000 Draft)</span>
-                  <span class="item-path">Non-Exclusive · Non-Binding</span>
+                  <span class="item-title">AVN License Draft</span>
+                  <span class="badge badge-red">ANTI-VIOLENCE</span>
+                  <span class="item-path">pixos/LICENSE-AVN ↗</span>
                 </span>
-                <span class="item-desc">Anti-Violence enterprise rider draft (prohibiting military, weapons, surveillance &amp; 3rd-party government contractor use) — non-exclusive &amp; non-binding until v0.9000.</span>
+                <span class="item-desc">Enterprise anti-violence rider draft prohibiting military, weapons, surveillance &amp; 3rd-party government contractor use.</span>
               </span>
-              <span class="item-key">[6] AVN</span>
+              <span class="item-key">[6] AVN ↗</span>
             </a>
           </li>
         </ul>
@@ -668,20 +926,25 @@
           <span class="mode-pill">NORMAL</span>
           <span id="statusPath">:e /snake/</span>
         </div>
-        <span class="hints">j/k move · enter open · t themes · [/] cycle · d dither</span>
+        <span class="hints">j/k gg/G move · enter open · v verify · t / themes · [/] cycle · d dither · l legal</span>
       </footer>
+
+      <div class="non-upl-strip">
+        <span>Open Legal Research &amp; Public-Interest IP Defense (not legal advice · NY Judiciary Law § 478)</span>
+        <button type="button" class="link-btn" id="legalBtn">Read Legal &amp; License Summary [l]</button>
+      </div>
     </section>
   </main>
 
-  <!-- term_configurator Theme Switcher -->
-  <div class="theme-backdrop" id="themeBackdrop" hidden>
-    <div class="theme-modal" role="dialog" aria-modal="true" aria-label="PiX OS term_configurator Theme Engine">
-      <div class="theme-modal-hdr">
+  <!-- term_configurator Theme Switcher Modal -->
+  <div class="modal-backdrop" id="themeBackdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="PiX OS term_configurator Theme Engine">
+      <div class="modal-hdr">
         <span id="themeModalTitle">TERM_CONFIGURATOR // THEMES (67)</span>
         <button type="button" class="pill-btn" id="themeCloseBtn">esc</button>
       </div>
       <div class="theme-modal-controls">
-        <input type="search" id="themeSearch" class="theme-search" placeholder="Filter 67 system themes (e.g. flexoki, gruvbox, catppuccin, nord)..." autocomplete="off" />
+        <input type="search" id="themeSearch" class="theme-search" placeholder="Filter 67 themes (j/k navigate, enter apply, esc close)..." autocomplete="off" />
         <div class="theme-filter-row">
           <button type="button" class="pill-btn active" data-mode-filter="all">all</button>
           <button type="button" class="pill-btn" data-mode-filter="dark">dark</button>
@@ -693,18 +956,75 @@
     </div>
   </div>
 
+  <!-- In-Browser Web Crypto CHAINOFGENERATION/1.0 Verifier Modal -->
+  <div class="modal-backdrop" id="cogBackdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="CHAINOFGENERATION/1.0 Cryptographic Verifier">
+      <div class="modal-hdr">
+        <span>CHAINOFGENERATION/1.0 // WEB CRYPTO VERIFIER</span>
+        <button type="button" class="pill-btn" id="cogCloseBtn">esc</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Verify any <strong>CHAINOFGENERATION/1.0</strong> ledger locally in your browser using <code>crypto.subtle.digest('SHA-256')</code>. Checks all 5 invariants (<code>aigenerated=true</code>, provider-agnostic, <code>humanintheloop</code> only, zero human identity, LLM entity separation) and every hash-chain link.
+        </p>
+        <div class="cog-actions">
+          <button type="button" class="pill-btn cyan" id="cogFetchSpecBtn">Load pixels-nyc/chainofgeneration</button>
+          <button type="button" class="pill-btn cyan" id="cogFetchThemesBtn">Load pixels-nyc/themes</button>
+          <button type="button" class="pill-btn active" id="cogRunBtn">Verify SHA-256 Chain</button>
+        </div>
+        <textarea id="cogInput" class="cog-textarea" spellcheck="false" placeholder="Paste CHAINOFGENERATION.json here, drop a .json file, or click a Load button above..."></textarea>
+        <div id="cogOutput" class="cog-result">Ready. Load a live Pixels NYC ledger or paste any CHAINOFGENERATION.json.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progressive Disclosure Legal & Non-UPL Summary Modal -->
+  <div class="modal-backdrop" id="legalBackdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Legal & License Summary">
+      <div class="modal-hdr">
+        <span>PIXELS NYC // LEGAL &amp; LICENSE HEARTBEAT</span>
+        <button type="button" class="pill-btn" id="legalCloseBtn">esc</button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-list">
+          <div class="legal-item">
+            <strong>1. Pixels NYC Public Code (MIT License)</strong>
+            All public templates (<code>themes</code>, <code>chainofgeneration</code>, <code>snake</code>) are MIT-licensed and free for the public forever, accompanied by provider-agnostic <code>CHAINOFGENERATION/1.0</code> ledgers.
+          </div>
+          <div class="legal-item">
+            <strong>2. Internal PiX OS (FnaF &amp; AVN — Pre-v0.9000 Drafts)</strong>
+            Both <code>LICENSE</code> (FnaF) and <code>LICENSE-AVN</code> (Anti-Violence) are explicitly <strong>non-exclusive and non-binding drafts</strong> scheduled to reach <code>v0.9000</code> prior to initial public release of PiX OS.
+          </div>
+          <div class="legal-item">
+            <strong>3. Non-UPL Notice (NY Judiciary Law § 478)</strong>
+            Pixels NYC publishes open legal research, compliance templates, and cryptographic provenance tools for educational and public-interest IP defense across NYC industries. Nothing published here constitutes legal advice or creates an attorney–client relationship.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       const LS_THEME = 'pixos_term_theme_v1';
       const LS_DITHER = 'pixos_term_dither_v1';
+      const ZERO_HASH = '0'.repeat(64);
+      const FORBIDDEN_KEYS = new Set([
+        'model', 'provider', 'vendor', 'platform', 'author', 'author_name',
+        'author_email', 'email', 'identity', 'user_id', 'signature', 'pubkey'
+      ]);
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const items = Array.from(document.querySelectorAll('.menu-item'));
       const statusPath = document.getElementById('statusPath');
       const gardenStrip = document.getElementById('gardenStrip');
       const themeBtn = document.getElementById('themeBtn');
       const ditherBtn = document.getElementById('ditherBtn');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const legalBtn = document.getElementById('legalBtn');
       const activeThemeNameEl = document.getElementById('activeThemeName');
       const activeSwatchesEl = document.getElementById('activeSwatches');
+
       const themeBackdrop = document.getElementById('themeBackdrop');
       const themeCloseBtn = document.getElementById('themeCloseBtn');
       const themeSearch = document.getElementById('themeSearch');
@@ -712,14 +1032,31 @@
       const themeModalTitle = document.getElementById('themeModalTitle');
       const themeRandBtn = document.getElementById('themeRandBtn');
       const filterBtns = Array.from(document.querySelectorAll('[data-mode-filter]'));
+      const quickBtns = Array.from(document.querySelectorAll('[data-quick-theme]'));
+      const quickRandBtn = document.getElementById('quickRandBtn');
+      const quickAllBtn = document.getElementById('quickAllBtn');
+
+      const cogBackdrop = document.getElementById('cogBackdrop');
+      const cogCloseBtn = document.getElementById('cogCloseBtn');
+      const cogInput = document.getElementById('cogInput');
+      const cogOutput = document.getElementById('cogOutput');
+      const cogRunBtn = document.getElementById('cogRunBtn');
+      const cogFetchSpecBtn = document.getElementById('cogFetchSpecBtn');
+      const cogFetchThemesBtn = document.getElementById('cogFetchThemesBtn');
+
+      const legalBackdrop = document.getElementById('legalBackdrop');
+      const legalCloseBtn = document.getElementById('legalCloseBtn');
 
       let selected = 0;
       let catalog = [];
+      let filteredThemes = [];
+      let themeCursor = 0;
       let activeTheme = null;
+      let themeBeforeModal = null;
       let ditherOn = true;
       let modeFilter = 'all';
+      let lastKeyG = 0;
 
-      // Canvas live palette synced to term_configurator tokens
       const canvasPalette = {
         bg: '#100F0F',
         tx: '#CECDC3',
@@ -730,11 +1067,15 @@
       const labels = [
         ':e /snake/',
         ':e github.com/pixels-nyc/themes (MIT)',
-        ':e themes/CHAINOFGENERATION.md',
+        ':e github.com/pixels-nyc/chainofgeneration (MIT)',
         ':e github.com/pixels-nyc/pixos (pre-v0.9000)',
         ':e pixos/LICENSE (FnaF draft · non-binding)',
         ':e pixos/LICENSE-AVN (AVN draft · non-binding)'
       ];
+
+      function anyModalOpen() {
+        return !themeBackdrop.hidden || !cogBackdrop.hidden || !legalBackdrop.hidden;
+      }
 
       function setSelected(idx) {
         selected = (idx + items.length) % items.length;
@@ -742,304 +1083,454 @@
         statusPath.textContent = labels[selected] || ':e /';
       }
 
-      function enc(c) {
-        return encodeURIComponent(c || '#878580');
-      }
+      function enc(c) { return encodeURIComponent(c || '#878580'); }
 
       function buildDitherSvg(vars, mode) {
         const ui2 = enc(vars['--fx-ui-2'] || '#343331');
-        const ui3 = enc(vars['--fx-ui-3'] || '#403E3C');
-        const op1 = mode === 'light' ? '0.42' : '0.32';
-        const op2 = mode === 'light' ? '0.30' : '0.22';
-        const canvasSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect x='0' y='0' width='1' height='1' fill='${ui2}' fill-opacity='${op1}'/%3E%3Crect x='2' y='2' width='1' height='1' fill='${ui2}' fill-opacity='${op2}'/%3E%3C/svg%3E")`;
-        const ruleSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect x='0' y='0' width='1' height='1' fill='${ui3}'/%3E%3Crect x='2' y='1' width='1' height='1' fill='${ui3}'/%3E%3Crect x='1' y='2' width='1' height='1' fill='${ui2}'/%3E%3Crect x='3' y='3' width='1' height='1' fill='${ui2}'/%3E%3C/svg%3E")`;
-        return { canvasSvg, ruleSvg };
+        const op = mode === 'light' ? '0.26' : '0.22';
+        return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='${ui2}' fill-opacity='${op}'/%3E%3Crect x='2' y='2' width='1' height='1' fill='${ui2}' fill-opacity='${op}'/%3E%3C/svg%3E")`;
       }
 
-      function setDither(on) {
-        ditherOn = Boolean(on);
+      function buildRuleSvg(vars) {
+        const ui3 = enc(vars['--fx-ui-3'] || '#403E3C');
+        const accent = enc(vars['--fx-orange'] || '#DA702C');
+        return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect x='0' y='0' width='2' height='1' fill='${ui3}' fill-opacity='0.65'/%3E%3Crect x='4' y='0' width='2' height='1' fill='${accent}' fill-opacity='0.55'/%3E%3Crect x='2' y='2' width='2' height='1' fill='${ui3}' fill-opacity='0.45'/%3E%3Crect x='6' y='2' width='2' height='1' fill='${ui3}' fill-opacity='0.35'/%3E%3C/svg%3E")`;
+      }
+
+      function applyTheme(theme, persist = true) {
+        if (!theme || !theme.vars) return;
+        activeTheme = theme;
+        const root = document.documentElement;
+        root.setAttribute('data-pix-theme', theme.name);
+        root.setAttribute('data-pix-mode', theme.mode || 'dark');
+        root.style.colorScheme = theme.mode === 'light' ? 'light' : 'dark';
+
+        for (const [k, v] of Object.entries(theme.vars)) {
+          root.style.setProperty(k, v);
+        }
+        root.style.setProperty('--dither-canvas', buildDitherSvg(theme.vars, theme.mode));
+        root.style.setProperty('--dither-rule', buildRuleSvg(theme.vars));
+
+        canvasPalette.bg = theme.vars['--fx-bg'] || '#100F0F';
+        canvasPalette.tx = theme.vars['--fx-tx'] || '#CECDC3';
+        canvasPalette.accent = theme.vars['--fx-orange'] || '#DA702C';
+        canvasPalette.green = theme.vars['--fx-green'] || '#879A39';
+
+        activeThemeNameEl.textContent = theme.name;
+        const swatches = (theme.swatches && theme.swatches.length)
+          ? theme.swatches.slice(0, 4)
+          : [canvasPalette.bg, canvasPalette.tx, canvasPalette.accent, canvasPalette.green];
+        activeSwatchesEl.innerHTML = swatches.map((c) => `<span style="background:${c}"></span>`).join('');
+
+        quickBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.quickTheme === theme.name);
+        });
+
+        if (persist) {
+          try { localStorage.setItem(LS_THEME, theme.name); } catch (_) {}
+        }
+      }
+
+      function applyDither(on, persist = true) {
+        ditherOn = !!on;
         document.documentElement.setAttribute('data-pix-dither', ditherOn ? 'on' : 'off');
         ditherBtn.textContent = ditherOn ? 'dither:on' : 'dither:off';
         ditherBtn.classList.toggle('active', ditherOn);
-        try { localStorage.setItem(LS_DITHER, ditherOn ? 'on' : 'off'); } catch (_) {}
+        if (persist) {
+          try { localStorage.setItem(LS_DITHER, ditherOn ? 'on' : 'off'); } catch (_) {}
+        }
       }
 
-      function applyTheme(entry, persist = true) {
-        if (!entry || !entry.vars) return;
-        activeTheme = entry;
-        const root = document.documentElement;
-        root.style.colorScheme = entry.mode || 'dark';
-        root.setAttribute('data-pix-theme', entry.name);
-        root.setAttribute('data-pix-mode', entry.mode || 'dark');
+      function renderThemeList() {
+        const q = (themeSearch.value || '').trim().toLowerCase();
+        filteredThemes = catalog.filter((t) => {
+          if (modeFilter !== 'all' && t.mode !== modeFilter) return false;
+          if (!q) return true;
+          return t.name.toLowerCase().includes(q) || (t.mode || '').toLowerCase().includes(q);
+        });
+        if (themeCursor >= filteredThemes.length) themeCursor = Math.max(0, filteredThemes.length - 1);
+        themeModalTitle.textContent = `TERM_CONFIGURATOR // THEMES (${filteredThemes.length}/${catalog.length})`;
+        themeList.innerHTML = '';
 
-        for (const [k, v] of Object.entries(entry.vars)) {
-          root.style.setProperty(k, v);
-        }
+        filteredThemes.forEach((t, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-option'
+            + (activeTheme && activeTheme.name === t.name ? ' active' : '')
+            + (idx === themeCursor ? ' cursor-focus' : '');
+          const dots = (t.swatches || []).slice(0, 4).map((c) => `<span style="background:${c}"></span>`).join('');
+          btn.innerHTML = `
+            <span class="theme-opt-left">
+              <span class="swatch-dots">${dots}</span>
+              <span class="theme-opt-name">${t.name}</span>
+            </span>
+            <span class="theme-opt-mode">${t.mode || 'dark'}</span>
+          `;
+          btn.addEventListener('mouseenter', () => {
+            themeCursor = idx;
+            applyTheme(t, false);
+          });
+          btn.addEventListener('click', () => {
+            applyTheme(t, true);
+            themeBeforeModal = t;
+            closeThemeModal(false);
+          });
+          themeList.appendChild(btn);
+        });
+      }
 
-        const { canvasSvg, ruleSvg } = buildDitherSvg(entry.vars, entry.mode);
-        root.style.setProperty('--dither-canvas', canvasSvg);
-        root.style.setProperty('--dither-rule', ruleSvg);
+      function openThemeModal() {
+        themeBeforeModal = activeTheme;
+        themeBackdrop.hidden = false;
+        themeSearch.value = '';
+        themeCursor = Math.max(0, catalog.findIndex((t) => activeTheme && t.name === activeTheme.name));
+        renderThemeList();
+        themeSearch.focus();
+      }
 
-        canvasPalette.bg = entry.vars['--fx-bg'] || '#100F0F';
-        canvasPalette.tx = entry.vars['--fx-tx'] || '#CECDC3';
-        canvasPalette.accent = entry.vars['--fx-orange'] || '#DA702C';
-        canvasPalette.green = entry.vars['--fx-green'] || '#879A39';
-
-        activeThemeNameEl.textContent = entry.name;
-        activeSwatchesEl.innerHTML = (entry.swatches || []).slice(0, 4).map(
-          (c) => `<span style="background:${c}"></span>`
-        ).join('');
-
-        if (persist) {
-          try { localStorage.setItem(LS_THEME, entry.name); } catch (_) {}
-        }
-        if (!themeBackdrop.hidden) renderThemeList();
+      function closeThemeModal(revert = true) {
+        if (revert && themeBeforeModal) applyTheme(themeBeforeModal, false);
+        themeBackdrop.hidden = true;
       }
 
       function cycleTheme(delta) {
         if (!catalog.length) return;
         const idx = catalog.findIndex((t) => activeTheme && t.name === activeTheme.name);
-        const next = (idx < 0 ? 0 : idx + delta + catalog.length) % catalog.length;
-        applyTheme(catalog[next]);
-        statusPath.textContent = `:colorscheme ${catalog[next].name}`;
+        const next = catalog[(Math.max(0, idx) + delta + catalog.length) % catalog.length];
+        applyTheme(next, true);
       }
 
-      function renderThemeList() {
-        const q = themeSearch.value.trim().toLowerCase();
-        const filtered = catalog.filter((t) => {
-          if (modeFilter !== 'all' && t.mode !== modeFilter) return false;
-          if (q && !t.name.toLowerCase().includes(q)) return false;
-          return true;
-        });
+      function pickRandomTheme() {
+        if (!catalog.length) return;
+        const pool = modeFilter === 'all' ? catalog : catalog.filter((t) => t.mode === modeFilter);
+        if (!pool.length) return;
+        applyTheme(pool[Math.floor(Math.random() * pool.length)], true);
+        if (!themeBackdrop.hidden) {
+          themeBeforeModal = activeTheme;
+          renderThemeList();
+        }
+      }
 
-        themeModalTitle.textContent = `TERM_CONFIGURATOR // THEMES (${filtered.length}/${catalog.length})`;
-        themeList.innerHTML = filtered.map((t) => {
-          const isAct = activeTheme && activeTheme.name === t.name;
-          const sw = (t.swatches || []).map((c) => `<span style="background:${c}"></span>`).join('');
-          return (
-            `<button type="button" class="theme-option${isAct ? ' active' : ''}" data-theme="${t.name.replace(/"/g, '&quot;')}">` +
-              `<span class="theme-opt-left">` +
-                `<span class="theme-opt-name">${t.name}</span>` +
-                `<span class="theme-opt-mode">${t.mode}</span>` +
-              `</span>` +
-              `<span class="swatch-dots">${sw}</span>` +
-            `</button>`
-          );
-        }).join('');
+      /* Web Crypto CHAINOFGENERATION/1.0 Verifier */
+      function canonicalStringify(val) {
+        if (val === null || typeof val !== 'object') return JSON.stringify(val);
+        if (Array.isArray(val)) return '[' + val.map(canonicalStringify).join(',') + ']';
+        const keys = Object.keys(val).sort();
+        return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalStringify(val[k])).join(',') + '}';
+      }
 
-        themeList.querySelectorAll('.theme-option').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const name = btn.getAttribute('data-theme');
-            const found = catalog.find((t) => t.name === name);
-            if (found) {
-              applyTheme(found);
-              statusPath.textContent = `:colorscheme ${found.name}`;
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const hash = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function verifyLedgerJson(rawText) {
+        let ledger;
+        try {
+          ledger = JSON.parse(rawText);
+        } catch (err) {
+          return { ok: false, report: `FAIL: Invalid JSON (${err.message})` };
+        }
+        const errors = [];
+        if (ledger.protocol !== 'CHAINOFGENERATION/1.0') {
+          errors.push(`Invalid protocol: ${JSON.stringify(ledger.protocol)}`);
+        }
+        const inv = ledger.invariants || {};
+        if (
+          inv.aigenerated !== true ||
+          inv.provider_agnostic !== true ||
+          !Array.isArray(inv.tracked_variables) ||
+          inv.tracked_variables.length !== 1 ||
+          inv.tracked_variables[0] !== 'humanintheloop' ||
+          inv.human_identity_verification !== false ||
+          inv.llm_entity_separation !== true
+        ) {
+          errors.push('Protocol invariants mismatch (must enforce aigenerated=true, provider_agnostic=true, tracked_variables=["humanintheloop"], human_identity_verification=false, llm_entity_separation=true)');
+        }
+        const entries = Array.isArray(ledger.entries) ? ledger.entries : null;
+        if (!entries) {
+          errors.push('entries must be an array');
+        } else {
+          let prev = ZERO_HASH;
+          for (let i = 0; i < entries.length; i++) {
+            const e = entries[i];
+            const bad = Object.keys(e).filter((k) => FORBIDDEN_KEYS.has(k));
+            if (bad.length) errors.push(`Entry #${i + 1} has forbidden provider/identity keys: ${bad.join(', ')}`);
+            if (e.seq !== i + 1) errors.push(`Entry #${i + 1} has wrong seq=${e.seq}`);
+            if (e.aigenerated !== true) errors.push(`Entry #${i + 1} violates aigenerated=true`);
+            if (typeof e.humanintheloop !== 'boolean') errors.push(`Entry #${i + 1} humanintheloop must be boolean`);
+            if (e.prev_hash !== prev) errors.push(`Entry #${i + 1} prev_hash chain break`);
+            const payload = {};
+            for (const [k, v] of Object.entries(e)) {
+              if (k !== 'entry_hash') payload[k] = v;
             }
-          });
-        });
+            const expected = await sha256Hex(canonicalStringify(payload));
+            if (e.entry_hash !== expected) {
+              errors.push(`Entry #${i + 1} SHA-256 mismatch:\n  expected: ${expected}\n  recorded: ${e.entry_hash}`);
+            }
+            prev = e.entry_hash || '';
+          }
+          const expectedHead = entries.length ? entries[entries.length - 1].entry_hash : ZERO_HASH;
+          if (ledger.head_hash !== expectedHead) {
+            errors.push(`head_hash mismatch (expected ${expectedHead})`);
+          }
+        }
+        if (errors.length) {
+          return { ok: false, report: 'VERIFICATION FAILED:\n- ' + errors.join('\n- ') };
+        }
+        const latest = entries.length ? entries[entries.length - 1] : null;
+        const lines = [
+          `VERIFIED OK // ${ledger.protocol}`,
+          `Repository:     ${ledger.repository} (${ledger.license})`,
+          `Entries:        ${entries.length} chained · head=${ledger.head_hash}`,
+          `Invariants:     aigenerated=true · provider_agnostic=true · zero_identity=true · llm_separate_entity=true`,
+          latest
+            ? `Latest Entry:   seq=${latest.seq} · humanintheloop=${latest.humanintheloop} · git_tree=${latest.git_tree_sha || 'null'} · artifacts=${(latest.artifacts || []).length}`
+            : 'Latest Entry:   (empty ledger)'
+        ];
+        return { ok: true, report: lines.join('\n') };
       }
 
-      function openThemeModal() {
-        themeBackdrop.hidden = false;
-        renderThemeList();
-        themeSearch.focus();
-        themeSearch.select();
+      async function runVerifier() {
+        cogOutput.className = 'cog-result';
+        cogOutput.textContent = 'Computing SHA-256 hash chain via Web Crypto...';
+        const res = await verifyLedgerJson(cogInput.value);
+        cogOutput.className = 'cog-result ' + (res.ok ? 'ok' : 'fail');
+        cogOutput.textContent = res.report;
       }
 
-      function closeThemeModal() {
-        themeBackdrop.hidden = true;
+      async function fetchAndVerify(repo) {
+        cogOutput.className = 'cog-result';
+        cogOutput.textContent = `Fetching https://raw.githubusercontent.com/${repo}/main/CHAINOFGENERATION.json ...`;
+        try {
+          const resp = await fetch(`https://raw.githubusercontent.com/${repo}/main/CHAINOFGENERATION.json`, { cache: 'no-cache' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const text = await resp.text();
+          cogInput.value = text;
+          await runVerifier();
+        } catch (err) {
+          cogOutput.className = 'cog-result fail';
+          cogOutput.textContent = `Fetch error for ${repo}: ${err.message}`;
+        }
       }
 
+      function openCogModal() {
+        cogBackdrop.hidden = false;
+        if (!cogInput.value.trim()) fetchAndVerify('pixels-nyc/chainofgeneration');
+      }
+
+      /* Wire UI Events */
       themeBtn.addEventListener('click', openThemeModal);
-      themeCloseBtn.addEventListener('click', closeThemeModal);
-      themeBackdrop.addEventListener('click', (e) => {
-        if (e.target === themeBackdrop) closeThemeModal();
+      quickAllBtn.addEventListener('click', openThemeModal);
+      themeCloseBtn.addEventListener('click', () => closeThemeModal(true));
+      themeBackdrop.addEventListener('click', (e) => { if (e.target === themeBackdrop) closeThemeModal(true); });
+      themeSearch.addEventListener('input', () => { themeCursor = 0; renderThemeList(); });
+      themeRandBtn.addEventListener('click', pickRandomTheme);
+      quickRandBtn.addEventListener('click', pickRandomTheme);
+      ditherBtn.addEventListener('click', () => applyDither(!ditherOn, true));
+
+      quickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hit = catalog.find((t) => t.name === btn.dataset.quickTheme);
+          if (hit) applyTheme(hit, true);
+        });
       });
-      ditherBtn.addEventListener('click', () => setDither(!ditherOn));
-      themeSearch.addEventListener('input', renderThemeList);
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          modeFilter = btn.getAttribute('data-mode-filter') || 'all';
+          modeFilter = btn.dataset.modeFilter || 'all';
           filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          themeCursor = 0;
           renderThemeList();
         });
       });
 
-      themeRandBtn.addEventListener('click', () => {
-        if (!catalog.length) return;
-        const pick = catalog[Math.floor(Math.random() * catalog.length)];
-        applyTheme(pick);
-        statusPath.textContent = `:colorscheme ${pick.name}`;
+      verifyBtn.addEventListener('click', openCogModal);
+      cogCloseBtn.addEventListener('click', () => { cogBackdrop.hidden = true; });
+      cogBackdrop.addEventListener('click', (e) => { if (e.target === cogBackdrop) cogBackdrop.hidden = true; });
+      cogRunBtn.addEventListener('click', runVerifier);
+      cogFetchSpecBtn.addEventListener('click', () => fetchAndVerify('pixels-nyc/chainofgeneration'));
+      cogFetchThemesBtn.addEventListener('click', () => fetchAndVerify('pixels-nyc/themes'));
+      cogInput.addEventListener('dragover', (e) => e.preventDefault());
+      cogInput.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file) return;
+        file.text().then((txt) => { cogInput.value = txt; runVerifier(); });
       });
+
+      legalBtn.addEventListener('click', () => { legalBackdrop.hidden = false; });
+      legalCloseBtn.addEventListener('click', () => { legalBackdrop.hidden = true; });
+      legalBackdrop.addEventListener('click', (e) => { if (e.target === legalBackdrop) legalBackdrop.hidden = true; });
 
       items.forEach((el, i) => {
         el.addEventListener('mouseenter', () => setSelected(i));
         el.querySelector('a').addEventListener('focus', () => setSelected(i));
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        const inInput = document.activeElement === themeSearch;
-        const k = e.key;
-
-        if (k === 'Escape' && !themeBackdrop.hidden) {
-          e.preventDefault();
-          closeThemeModal();
+      /* Vim-Native Keyboard Shortcuts */
+      window.addEventListener('keydown', (e) => {
+        if (!themeBackdrop.hidden) {
+          if (e.key === 'Escape') { e.preventDefault(); closeThemeModal(true); return; }
+          if ((e.key === 'ArrowDown' || (e.key === 'j' && document.activeElement !== themeSearch)) && filteredThemes.length) {
+            e.preventDefault();
+            themeCursor = (themeCursor + 1) % filteredThemes.length;
+            applyTheme(filteredThemes[themeCursor], false);
+            renderThemeList();
+            return;
+          }
+          if ((e.key === 'ArrowUp' || (e.key === 'k' && document.activeElement !== themeSearch)) && filteredThemes.length) {
+            e.preventDefault();
+            themeCursor = (themeCursor - 1 + filteredThemes.length) % filteredThemes.length;
+            applyTheme(filteredThemes[themeCursor], false);
+            renderThemeList();
+            return;
+          }
+          if (e.key === 'Enter' && filteredThemes[themeCursor]) {
+            e.preventDefault();
+            applyTheme(filteredThemes[themeCursor], true);
+            themeBeforeModal = activeTheme;
+            closeThemeModal(false);
+            return;
+          }
           return;
         }
-        if (inInput) return;
+        if (!cogBackdrop.hidden) {
+          if (e.key === 'Escape') { e.preventDefault(); cogBackdrop.hidden = true; }
+          return;
+        }
+        if (!legalBackdrop.hidden) {
+          if (e.key === 'Escape') { e.preventDefault(); legalBackdrop.hidden = true; }
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-        if (k === 't') {
-          e.preventDefault();
-          themeBackdrop.hidden ? openThemeModal() : closeThemeModal();
-        } else if (k === 'd') {
-          e.preventDefault();
-          setDither(!ditherOn);
-        } else if (k === ']') {
-          e.preventDefault();
-          cycleTheme(1);
-        } else if (k === '[') {
-          e.preventDefault();
-          cycleTheme(-1);
-        } else if (k === 'j' || k === 'ArrowDown') {
-          e.preventDefault();
-          setSelected(selected + 1);
-        } else if (k === 'k' || k === 'ArrowUp') {
-          e.preventDefault();
-          setSelected(selected - 1);
-        } else if (k === 'g') {
-          e.preventDefault();
-          setSelected(0);
-        } else if (k === 'G') {
-          e.preventDefault();
-          setSelected(items.length - 1);
-        } else if (k === 'Enter' || k === 'l' || k === ' ') {
-          const link = items[selected]?.querySelector('a');
-          if (link) {
-            e.preventDefault();
-            link.click();
-          }
-        } else if (k >= '1' && k <= '6') {
-          const idx = Number(k) - 1;
-          const link = items[idx]?.querySelector('a');
-          if (link) {
-            e.preventDefault();
+        if (e.key === 'j' || e.key === 'ArrowDown') { e.preventDefault(); setSelected(selected + 1); }
+        else if (e.key === 'k' || e.key === 'ArrowUp') { e.preventDefault(); setSelected(selected - 1); }
+        else if (e.key === 'G') { e.preventDefault(); setSelected(items.length - 1); }
+        else if (e.key === 'g') {
+          const now = Date.now();
+          if (now - lastKeyG < 450) { e.preventDefault(); setSelected(0); lastKeyG = 0; }
+          else { lastKeyG = now; }
+        }
+        else if (e.key === 'Enter') {
+          const link = items[selected] && items[selected].querySelector('a');
+          if (link) link.click();
+        }
+        else if (e.key === 't' || e.key === '/') { e.preventDefault(); openThemeModal(); }
+        else if (e.key === 'v') { e.preventDefault(); openCogModal(); }
+        else if (e.key === 'l') { e.preventDefault(); legalBackdrop.hidden = false; }
+        else if (e.key === '[') { e.preventDefault(); cycleTheme(-1); }
+        else if (e.key === ']') { e.preventDefault(); cycleTheme(1); }
+        else if (e.key === 'd') { e.preventDefault(); applyDither(!ditherOn, true); }
+        else if (/^[1-6]$/.test(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (items[idx]) {
             setSelected(idx);
-            link.click();
+            items[idx].querySelector('a').click();
           }
         }
       });
 
-      // Load 67 term_configurator themes
-      async function initThemeEngine() {
-        try {
-          const savedDither = localStorage.getItem(LS_DITHER);
-          setDither(savedDither !== 'off');
-        } catch (_) {
-          setDither(true);
-        }
-
-        try {
-          const res = await fetch('./themes.json', { cache: 'default' });
-          if (res.ok) {
-            catalog = await res.json();
-          }
-        } catch (_) {}
-
-        if (catalog.length) {
-          let savedName = null;
-          try { savedName = localStorage.getItem(LS_THEME); } catch (_) {}
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          const fallbackName = prefersLight ? 'Flexoki Light' : 'Flexoki Dark';
-          const initial =
-            catalog.find((t) => t.name === savedName) ||
-            catalog.find((t) => t.name === fallbackName) ||
-            catalog[0];
-          applyTheme(initial, false);
-        }
-      }
-      initThemeEngine();
-
-      // Living ASCII garden strip
-      const frames = [
-        '[_]v  [=]o  [=]+  [#]\\*/  <span class="petal">*</span>  (@)',
-        '[_]v  [=]|  [=]x  [#](@)  <span class="petal">+</span>  (@)',
-        '[_]v  [=]o  [=]Y  [#]&lt;#&gt;  <span class="petal">*</span>  (@)',
-        '[_]v  [=]|  [=]+  [#]{@}  <span class="petal">.</span>  (@)'
+      /* Subtle Animated ASCII Micro-Preview in Featured Snake Card */
+      const gardenFrames = [
+        '[_]v  [=]o  [=]+  [#]\\*/  <span class="head">&gt;</span>   <span class="petal">*</span>   <span class="ghost">(@)</span>',
+        '[_]v  [=]o  [=]+  [#]\\*/   <span class="head">&gt;</span>  <span class="petal">*</span>   <span class="ghost">(@)</span>',
+        '[_]v  [=]o  [=]+  [#]\\*/    <span class="head">&gt;</span> <span class="petal">*</span>   <span class="ghost">(@)</span>',
+        '[_]v  [=]o  [=]+  [#]\\*/     <span class="head">&gt;</span>    <span class="ghost">(@)</span>',
+        '[_]v  [=]o  [=]+  [#]\\*/  [+]  <span class="head">&gt;</span>  <span class="ghost">(@)</span>'
       ];
-      let frameIdx = 0;
-      setInterval(() => {
-        frameIdx = (frameIdx + 1) % frames.length;
-        gardenStrip.innerHTML = frames[frameIdx];
-      }, 1100);
+      let gFrame = 0;
+      if (!reducedMotion) {
+        setInterval(() => {
+          gFrame = (gFrame + 1) % gardenFrames.length;
+          gardenStrip.innerHTML = gardenFrames[gFrame];
+        }, 900);
+      }
 
-      // Theme-aware animated ASCII sky & drifting petals backdrop
+      /* Load all 67 term_configurator themes */
+      let savedDither = 'on';
+      let savedTheme = null;
+      try {
+        savedDither = localStorage.getItem(LS_DITHER) || 'on';
+        savedTheme = localStorage.getItem(LS_THEME);
+      } catch (_) {}
+      applyDither(savedDither !== 'off', false);
+
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const defaultThemeName = prefersLight ? 'Flexoki Light' : 'Flexoki Dark';
+
+      fetch('./themes.json', { cache: 'no-cache' })
+        .then((r) => r.ok ? r.json() : Promise.reject(new Error('themes.json unavailable')))
+        .then((data) => {
+          if (Array.isArray(data.themes) && data.themes.length) {
+            catalog = data.themes;
+            const target = savedTheme || data.default || defaultThemeName;
+            const initial = catalog.find((t) => t.name === target)
+              || catalog.find((t) => t.name === defaultThemeName)
+              || catalog[0];
+            applyTheme(initial, false);
+          }
+        })
+        .catch(() => {});
+
+      /* Ambient ASCII backdrop synced to active term_configurator palette */
       const canvas = document.getElementById('backdrop');
       const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, cols = 0, rows = 0;
-      const cellW = 14, cellH = 22;
-      let motes = [];
-
-      function hexToRgba(hex, alpha) {
-        const s = (hex || '#878580').replace('#', '');
-        const n = s.length === 3
-          ? s.split('').map((c) => parseInt(c + c, 16))
-          : [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
-        return `rgba(${n[0] || 128}, ${n[1] || 128}, ${n[2] || 128}, ${alpha.toFixed(3)})`;
-      }
+      const glyphs = ['.', ':', '*', '+', '·', '~'];
+      let cols = 0, rows = 0, particles = [];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cols = Math.ceil(w / cellW);
-        rows = Math.ceil(h / cellH);
-        const count = Math.max(24, Math.min(80, Math.floor((cols * rows) / 36)));
-        motes = Array.from({ length: count }, () => ({
-          x: Math.random() * cols,
-          y: Math.random() * rows,
-          vx: (Math.random() - 0.35) * 0.014,
-          vy: 0.006 + Math.random() * 0.014,
-          ch: ['.', '.', ',', '*', '+', '`'][Math.floor(Math.random() * 6)],
-          accent: Math.random() < 0.28,
-          phase: Math.random() * Math.PI * 2
-        }));
+        cols = Math.ceil(window.innerWidth / 22);
+        rows = Math.ceil(window.innerHeight / 26);
+        particles = [];
+        const count = Math.min(85, Math.floor((cols * rows) / 14));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vy: 0.14 + Math.random() * 0.3,
+            vx: (Math.random() - 0.5) * 0.14,
+            ch: glyphs[i % glyphs.length],
+            accent: i % 5 === 0,
+            green: i % 7 === 0,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
       }
 
-      window.addEventListener('resize', resize);
-      resize();
-
-      function render(t) {
+      function draw(t) {
         ctx.fillStyle = canvasPalette.bg;
-        ctx.fillRect(0, 0, w, h);
-        ctx.font = '13px "JetBrains Mono", Consolas, monospace';
-        ctx.textBaseline = 'top';
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.font = '13px ui-monospace, "JetBrains Mono", Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
 
-        const horizonY = Math.floor(rows * 0.84);
-        ctx.fillStyle = hexToRgba(canvasPalette.tx, 0.10);
-        for (let c = 0; c < cols; c++) {
-          const wave = Math.sin(c * 0.16 + t * 0.00025);
-          const ch = wave > 0.45 ? '^' : wave < -0.45 ? '_' : '-';
-          ctx.fillText(ch, c * cellW, horizonY * cellH);
+        for (const p of particles) {
+          if (!reducedMotion) {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(t * 0.0005 + p.phase) * 0.08;
+            if (p.y > window.innerHeight + 16) p.y = -16;
+            if (p.x > window.innerWidth + 16) p.x = -16;
+            if (p.x < -16) p.x = window.innerWidth + 16;
+          }
+          ctx.globalAlpha = 0.24 + 0.18 * Math.sin(t * 0.0011 + p.phase);
+          ctx.fillStyle = p.accent ? canvasPalette.accent : (p.green ? canvasPalette.green : canvasPalette.tx);
+          ctx.fillText(p.ch, p.x, p.y);
         }
-
-        for (const m of motes) {
-          m.x = (m.x + m.vx + cols) % cols;
-          m.y = (m.y + m.vy + rows) % rows;
-          const alpha = 0.10 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.0012 + m.phase));
-          ctx.fillStyle = m.accent
-            ? hexToRgba(canvasPalette.accent, alpha)
-            : hexToRgba(canvasPalette.tx, alpha * 0.78);
-          ctx.fillText(m.ch, Math.floor(m.x) * cellW, Math.floor(m.y) * cellH);
-        }
-        requestAnimationFrame(render);
+        ctx.globalAlpha = 1;
+        if (!reducedMotion) requestAnimationFrame(draw);
       }
 
-      requestAnimationFrame(render);
+      resize();
+      window.addEventListener('resize', resize);
+      if (reducedMotion) draw(0);
+      else requestAnimationFrame(draw);
     })();
   </script>
 </body>

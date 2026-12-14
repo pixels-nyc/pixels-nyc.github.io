@@ -1,18 +1,15 @@
-# pixels-nyc.github.io
+# `pixels-nyc.github.io`
 
-ASCII terminal root hub for **Pixels NYC** (`pixels.nyc`), powered by the MIT-licensed [`pixels-nyc/themes`](https://github.com/pixels-nyc/themes) (`term_configurator` 67-theme engine + 4×4 ordered Bayer dither).
+Root terminal hub for **Pixels NYC** (`https://pixels-nyc.github.io/`), powered by the MIT-licensed 67-theme `term_configurator` web engine (`pixels-nyc/themes`) and 4×4 ordered Bayer dither textures.
 
-## Mission
+## Highlights
 
-**Pixels NYC** is a public-interest non-profit mission dedicated to:
-- Open-sourcing high-quality **MIT-licensed** code templates across all domains and operating systems.
-- Studying and advancing sound AI/LLM-assisted legal research & counsel frameworks across major NYC industries.
-- Publishing **cryptographic `CHAINOFGENERATION` ledgers** (SHA-256 hash chains) denoting the source and generation lineage of code to protect the public from predatory copyright and property claims in compliance with current tech legal proceedings.
+- **Dual-Identity Clarity:** Public MIT mission (**Pixels NYC**) cleanly separated from internal **PiX OS** (pre-`v0.9000` non-exclusive, non-binding FnaF & AVN license drafts).
+- **Live In-Browser `CHAINOFGENERATION/1.0` Verifier (`v`):** Verifies SHA-256 hash chains and all 5 protocol invariants locally via Web Crypto (`crypto.subtle.digest`).
+- **67-Theme `term_configurator` Engine (`t` / `/` / `[` / `]`):** Quick-swatch bar, live keyboard/hover preview, `d` dither toggle, and `prefers-color-scheme` + `prefers-reduced-motion` support.
+- **Playable ASCII Snake (`/snake/`):** Direct entry to *In Their Wake // Walk Again*.
+- **Open Legal Research & Public-Interest IP Defense:** Includes an explicit non-UPL notice (NY Judiciary Law § 478) and progressive-disclosure legal summary (`l`).
 
-## Public MIT Works & Internal Engine
+## Local Source
 
-- **Playable**: [In Their Wake // Walk Again](https://pixels-nyc.github.io/snake/) (`pixels-nyc/snake`)
-- **MIT Theme Engine**: [`pixels-nyc/themes`](https://github.com/pixels-nyc/themes) — 67 themes + ordered Bayer dither (`LICENSE`: MIT, [`CHAINOFGENERATION.md`](https://github.com/pixels-nyc/themes/blob/main/CHAINOFGENERATION.md))
-- **Internal Engine (`PiX OS`)**: [`pixels-nyc/pixos`](https://github.com/pixels-nyc/pixos) — *Boring. New-Age. Anti-Bloat Linux* (both FnaF & AVN licenses are **non-exclusive, non-binding** pre-release drafts set to reach `v0.9000` before initial public release)
-  - [FnaF License (Pre-v0.9000 Draft)](https://github.com/pixels-nyc/pixos/blob/main/LICENSE)
-  - [AVN License (Pre-v0.9000 Draft)](https://github.com/pixels-nyc/pixos/blob/main/LICENSE-AVN)
+Maintained at [`apps/pixels-nyc-site/`](index.html) and published to `pixels-nyc/pixels-nyc.github.io`.
