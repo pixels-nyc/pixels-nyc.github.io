@@ -7,7 +7,7 @@ ASCII terminal root hub for **Pixels NYC** (`pixels.nyc`), powered by the MIT-li
 **Pixels NYC** is a public-interest non-profit mission dedicated to:
 - Open-sourcing high-quality **MIT-licensed** code templates across all domains and operating systems.
 - Studying and advancing sound AI/LLM-assisted legal research & counsel frameworks across major NYC industries.
-- Publishing **`CHAINOFGENERATION`** provenance ledgers denoting the source and generation lineage of code to protect the public from predatory copyright and property claims in compliance with current tech legal proceedings.
+- Publishing **cryptographic `CHAINOFGENERATION` ledgers** (SHA-256 hash chains) denoting the source and generation lineage of code to protect the public from predatory copyright and property claims in compliance with current tech legal proceedings.
 
 ## Public MIT Works & Internal Engine
 
